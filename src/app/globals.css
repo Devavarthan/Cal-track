@@ -1,0 +1,288 @@
+@import "tailwindcss";
+
+/* =============================================================================
+   KaloriQ Design System — CSS Custom Properties
+   Color Palette: Deep Saffron (primary) + Forest Green (accent) + Warm Neutrals
+   ============================================================================= */
+
+@layer base {
+  :root {
+    /* Brand Colors */
+    --color-saffron-50: 255 252 240;
+    --color-saffron-100: 255 246 204;
+    --color-saffron-200: 255 233 130;
+    --color-saffron-300: 255 213 57;
+    --color-saffron-400: 255 190 11;
+    --color-saffron-500: 245 165 0;
+    --color-saffron-600: 219 135 0;
+    --color-saffron-700: 182 99 0;
+    --color-saffron-800: 145 72 0;
+    --color-saffron-900: 116 54 0;
+
+    --color-forest-50: 240 253 244;
+    --color-forest-100: 220 252 231;
+    --color-forest-200: 187 247 208;
+    --color-forest-400: 74 222 128;
+    --color-forest-500: 34 197 94;
+    --color-forest-600: 22 163 74;
+    --color-forest-700: 21 128 61;
+
+    /* shadcn/ui CSS variables — Light Mode */
+    --background: 0 0% 100%;
+    --foreground: 24 9.8% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 24 9.8% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 24 9.8% 10%;
+    --primary: 35 100% 48%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 60 4.8% 95.9%;
+    --secondary-foreground: 24 9.8% 10%;
+    --muted: 60 4.8% 95.9%;
+    --muted-foreground: 25 5.3% 44.7%;
+    --accent: 142 72% 29%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 60 9.1% 97.8%;
+    --border: 20 5.9% 90%;
+    --input: 20 5.9% 90%;
+    --ring: 35 100% 48%;
+    --radius: 0.75rem;
+
+    /* Chart colors */
+    --chart-1: 35 100% 48%;
+    --chart-2: 142 72% 29%;
+    --chart-3: 220 70% 50%;
+    --chart-4: 340 75% 55%;
+    --chart-5: 280 65% 60%;
+  }
+
+  .dark {
+    --background: 20 14.3% 4.1%;
+    --foreground: 60 9.1% 97.8%;
+    --card: 24 9.8% 10%;
+    --card-foreground: 60 9.1% 97.8%;
+    --popover: 24 9.8% 10%;
+    --popover-foreground: 60 9.1% 97.8%;
+    --primary: 35 100% 52%;
+    --primary-foreground: 0 0% 5%;
+    --secondary: 12 6.5% 15.1%;
+    --secondary-foreground: 60 9.1% 97.8%;
+    --muted: 12 6.5% 15.1%;
+    --muted-foreground: 24 5.4% 63.9%;
+    --accent: 142 70% 45%;
+    --accent-foreground: 0 0% 5%;
+    --destructive: 0 62.8% 50%;
+    --destructive-foreground: 60 9.1% 97.8%;
+    --border: 12 6.5% 15.1%;
+    --input: 12 6.5% 15.1%;
+    --ring: 35 100% 52%;
+    --chart-1: 35 100% 52%;
+    --chart-2: 142 70% 45%;
+    --chart-3: 220 70% 60%;
+    --chart-4: 340 75% 65%;
+    --chart-5: 280 65% 65%;
+  }
+}
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-chart-1: hsl(var(--chart-1));
+  --color-chart-2: hsl(var(--chart-2));
+  --color-chart-3: hsl(var(--chart-3));
+  --color-chart-4: hsl(var(--chart-4));
+  --color-chart-5: hsl(var(--chart-5));
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Better focus visibility */
+  :focus-visible {
+    @apply outline-2 outline-ring outline-offset-2;
+  }
+
+  /* Touch action for mobile */
+  button, [role="button"] {
+    touch-action: manipulation;
+  }
+}
+
+/* =============================================================================
+   KaloriQ Custom Components
+   ============================================================================= */
+
+@layer components {
+  /* Calorie Ring progress animation */
+  .calorie-ring-progress {
+    transition: stroke-dashoffset 0.8s ease-in-out;
+  }
+
+  /* Meal section card */
+  .meal-card {
+    @apply rounded-xl border bg-card p-4 shadow-sm;
+  }
+
+  /* Food entry row */
+  .food-entry-row {
+    @apply flex items-center justify-between py-2 border-b border-border/50 last:border-0;
+  }
+
+  /* Quick action button */
+  .quick-action-btn {
+    @apply flex flex-col items-center gap-2 rounded-2xl border-2 border-border/50 bg-card p-4 text-center transition-all hover:border-primary/50 hover:shadow-md active:scale-95;
+  }
+
+  /* Scan overlay */
+  .scan-overlay {
+    @apply absolute inset-0 flex items-center justify-center;
+  }
+
+  /* Barcode corner markers */
+  .barcode-corner {
+    @apply absolute h-8 w-8 border-primary;
+  }
+
+  /* Stats card */
+  .stat-card {
+    @apply rounded-xl bg-card border p-4 flex flex-col gap-1;
+  }
+
+  /* Bottom nav item */
+  .bottom-nav-item {
+    @apply flex flex-col items-center gap-1 px-3 py-2 rounded-xl transition-colors;
+  }
+
+  /* Gradient badge */
+  .badge-saffron {
+    @apply bg-gradient-to-r from-amber-500 to-orange-500 text-white text-xs font-semibold px-2 py-0.5 rounded-full;
+  }
+
+  /* Indian cuisine tag */
+  .cuisine-tag {
+    @apply text-xs bg-amber-50 text-amber-700 dark:bg-amber-950 dark:text-amber-300 px-2 py-0.5 rounded-full border border-amber-200 dark:border-amber-800;
+  }
+
+  /* Loading shimmer */
+  .shimmer {
+    @apply animate-pulse bg-muted rounded;
+  }
+
+  /* Calorie remaining — green/red based on value */
+  .calories-remaining-positive {
+    @apply text-green-600 dark:text-green-400;
+  }
+
+  .calories-remaining-negative {
+    @apply text-red-500 dark:text-red-400;
+  }
+
+  /* AI analysis step indicator */
+  .ai-step {
+    @apply flex items-center gap-3 py-2 text-sm;
+  }
+
+  .ai-step-active {
+    @apply text-foreground font-medium;
+  }
+
+  .ai-step-done {
+    @apply text-muted-foreground;
+  }
+
+  .ai-step-pending {
+    @apply text-muted-foreground/50;
+  }
+}
+
+/* =============================================================================
+   Animations
+   ============================================================================= */
+
+@keyframes ring-fill {
+  from {
+    stroke-dashoffset: 251.2;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scan-line {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(200px); }
+}
+
+@layer utilities {
+  .animate-slide-up {
+    animation: slide-up 0.3s ease-out;
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.4s ease-out;
+  }
+
+  .animate-scan-line {
+    animation: scan-line 2s ease-in-out infinite;
+  }
+
+  /* Safe area insets for mobile */
+  .pb-safe {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+
+  .pt-safe {
+    padding-top: max(1rem, env(safe-area-inset-top));
+  }
+}
